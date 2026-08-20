@@ -1,0 +1,52 @@
+<mvc:View
+    controllerName="eaip.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        showHeader="false"
+        class="eaipMasterPage">
+
+        <content>
+
+            <HBox
+                width="100%"
+                height="100%"
+                class="eaipMainLayout">
+
+                <!-- LEFT SIDEBAR -->
+
+                <VBox
+                    width="210px"
+                    height="100%"
+                    class="eaipSidebarContainer">
+
+                    <core:Fragment
+                        fragmentName="eaip.view.Sidebar"
+                        type="XML"/>
+
+                </VBox>
+
+
+                <!-- RIGHT CONTENT -->
+
+                <VBox
+                    width="100%"
+                    height="100%"
+                    class="eaipContentContainer">
+
+                    <NavContainer
+                        id="contentNavContainer"
+                        width="100%"
+                        height="100%"/>
+
+                </VBox>
+
+            </HBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

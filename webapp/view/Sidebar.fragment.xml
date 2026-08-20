@@ -1,0 +1,124 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <VBox class="eaipSidebar">
+
+        <!-- LOGO -->
+
+        <VBox class="eaipLogoSection">
+
+           <HBox
+    alignItems="Center"
+    class="eaipLogoRow">
+
+    <Image
+        src="images/eaip-logo.png"
+        width="32px"
+        height="32px"
+        class="eaipLogoImage"/>
+
+    <Text
+        text="{sidebar>/app/name}"
+        class="eaipLogoText"/>
+
+</HBox>
+            <Text
+                text="{sidebar>/app/subtitle}"
+                class="eaipSubtitle"/>
+
+        </VBox>
+
+
+        <!-- NEW CHAT -->
+
+        <Button
+            text="{sidebar>/newChat/text}"
+            icon="sap-icon://add"
+            type="Emphasized"
+            width="100%"
+            class="eaipNewChatButton"/>
+
+
+        <!-- NAVIGATION -->
+
+        <List
+            items="{sidebar>/navigation}"
+            showSeparators="None"
+            class="eaipNavigationList">
+
+            <CustomListItem
+                type="Active"
+                press="onNavigationPress">
+
+                <HBox
+                    alignItems="Center"
+                    class="eaipNavigationItem">
+
+                    <core:Icon
+                        src="{sidebar>icon}"
+                        class="eaipNavigationIcon"/>
+
+                    <Text
+                        text="{sidebar>title}"
+                        class="eaipNavigationText"/>
+
+                </HBox>
+
+            </CustomListItem>
+
+        </List>
+
+
+        <!-- BOTTOM -->
+
+        <VBox class="eaipBottomSection">
+
+            <HBox
+                alignItems="Center"
+                class="eaipNavigationItem">
+
+                <core:Icon
+                    src="sap-icon://action-settings"
+                    class="eaipNavigationIcon"/>
+
+                <Text
+                    text="{sidebar>/settings/title}"
+                    class="eaipNavigationText"/>
+
+            </HBox>
+
+
+            <HBox
+                alignItems="Center"
+                class="eaipUserSection">
+
+                <Image
+                    src="{sidebar>/user/image}"
+                    width="32px"
+                    height="32px"
+                    class="eaipUserImage"/>
+
+                <VBox>
+
+                    <Text
+                        text="{sidebar>/user/name}"
+                        class="eaipUserName"/>
+
+                    <Text
+                        text="{sidebar>/user/role}"
+                        class="eaipUserRole"/>
+
+                </VBox>
+
+                <core:Icon
+                    src="sap-icon://navigation-right-arrow"
+                    class="eaipUserArrow"/>
+
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+
+</core:FragmentDefinition>

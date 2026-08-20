@@ -1,0 +1,457 @@
+/* Enter your custom styles here */
+/* ==============================
+   MAIN SIDEBAR
+   ============================== */
+
+.eaipSidebar {
+    width: 200px;
+    height: 100vh;
+
+    box-sizing: border-box;
+
+    background: #071d35;
+
+    border-radius: 5px;
+
+    padding: 18px 10px 8px 10px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+
+/* ==============================
+   LOGO
+   ============================== */
+
+.eaipLogoSection {
+    padding-left: 10px;
+    margin-bottom: 18px;
+}
+
+.eaipLogoRow {
+    height: 38px;
+}
+
+.eaipLogoIcon {
+    color: #ffffff;
+
+    font-size: 28px;
+
+    width: 30px;
+
+    margin-right: 9px;
+}
+
+.eaipLogoText {
+    color: #ffffff !important;
+
+    font-size: 25px !important;
+
+    font-weight: 700 !important;
+}
+
+.eaipSubtitle {
+    color: #9caebe !important;
+
+    font-size: 11px !important;
+
+    line-height: 15px;
+
+    margin-top: 3px;
+
+    white-space: pre-line;
+}
+
+
+/* ==============================
+   NEW CHAT BUTTON
+   ============================== */
+
+.eaipNewChatButton {
+    height: 36px !important;
+
+    margin: 0 3px 15px 3px;
+
+    border-radius: 5px !important;
+
+    background: #0878f9 !important;
+
+    border: none !important;
+}
+
+.eaipNewChatButton .sapMBtnContent {
+    color: white !important;
+
+    font-size: 13px !important;
+}
+
+.eaipNewChatButton .sapUiIcon {
+    color: white !important;
+
+    font-size: 17px;
+}
+
+
+/* ==============================
+   LIST
+   ============================== */
+
+.eaipNavigationList {
+    background: transparent !important;
+
+    border: none !important;
+
+    padding: 0 !important;
+}
+
+.eaipNavigationList .sapMLIB {
+    background: transparent !important;
+
+    border: none !important;
+
+    padding: 0 !important;
+
+    min-height: 36px !important;
+}
+
+
+/* ==============================
+   NAVIGATION ITEM
+   ============================== */
+
+.eaipNavigationItem {
+    height: 36px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 0 9px;
+
+    border-radius: 5px;
+
+    margin-bottom: 1px;
+}
+
+.eaipNavigationItem:hover {
+    background: #102f4f;
+}
+
+
+/* ==============================
+   SELECTED CHAT
+   ============================== */
+
+.eaipNavigationList
+.sapMLIB:first-child
+.eaipNavigationItem {
+
+    background: #193b60;
+}
+
+
+/* ==============================
+   NAVIGATION ICON
+   ============================== */
+
+.eaipNavigationIcon {
+    width: 25px;
+
+    margin-right: 6px;
+
+    color: #d4dce5 !important;
+
+    font-size: 17px;
+}
+
+
+/* ==============================
+   NAVIGATION TEXT
+   ============================== */
+
+.eaipNavigationText {
+    color: #e0e7ee !important;
+
+    font-size: 13px !important;
+}
+
+
+/* ==============================
+   BOTTOM SECTION
+   ============================== */
+
+.eaipBottomSection {
+    margin-top: auto;
+
+    padding-top: 8px;
+}
+
+
+/* SETTINGS */
+
+.eaipBottomSection
+.eaipNavigationItem {
+
+    border-top: 1px solid rgba(255,255,255,0.06);
+
+    border-radius: 0;
+
+    margin-bottom: 3px;
+}
+
+
+/* ==============================
+   USER PROFILE
+   ============================== */
+
+.eaipUserSection {
+
+    min-height: 57px;
+
+    border-top: 1px solid rgba(255,255,255,0.06);
+
+    padding: 8px 5px 2px 5px;
+
+    box-sizing: border-box;
+}
+
+
+/* USER IMAGE */
+
+.eaipUserImage {
+    width: 32px !important;
+
+    height: 32px !important;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    margin-right: 8px;
+}
+
+
+/* USER NAME */
+
+.eaipUserName {
+    color: #ffffff !important;
+
+    font-size: 11px !important;
+
+    font-weight: 600 !important;
+
+    white-space: nowrap;
+}
+
+
+/* USER ROLE */
+
+.eaipUserRole {
+    color: #9caebe !important;
+
+    font-size: 9px !important;
+
+    margin-top: 2px;
+
+    white-space: nowrap;
+}
+
+
+/* ARROW */
+
+.eaipUserArrow {
+    color: #d4dce5 !important;
+
+    font-size: 11px;
+
+    margin-left: auto;
+}
+
+
+/* ==============================
+   MASTER PAGE
+   ============================== */
+
+.eaipMasterPage {
+    padding: 0 !important;
+}
+
+.eaipMasterPage .sapMPageEnableScrolling {
+    overflow: hidden !important;
+}
+
+.eaipMainLayout {
+    background: #ffffff;
+}
+
+.eaipSidebarContainer {
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.eaipContentContainer {
+    background: #ffffff;
+}
+.eaipLogoImage {
+    width: 62px !important;
+    height: 62px !important;
+    margin-right: 9px;
+    object-fit: contain;
+}
+/* =========================================
+   AGENTS PAGE
+   ========================================= */
+
+.agentsPage {
+    background: #f8f9fb;
+}
+
+.agentsContainer {
+    padding: 28px 34px;
+    box-sizing: border-box;
+}
+
+
+/* HEADER */
+
+.agentsHeader {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.agentsTitle {
+    font-size: 30px;
+    font-weight: 700;
+    color: #172b4d;
+}
+
+.agentsSubtitle {
+    color: #68758a;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.createAgentButton {
+    min-width: 145px;
+}
+
+
+/* TABS */
+
+.agentsTabs {
+    border-bottom: 1px solid #dfe3e8;
+    margin-bottom: 20px;
+}
+
+.agentTab {
+    min-width: 120px;
+    height: 44px;
+    color: #68758a;
+}
+
+.activeAgentTab {
+    color: #0a6ed1 !important;
+    font-weight: 600;
+    border-bottom: 2px solid #0a6ed1;
+}
+
+
+/* ROW */
+
+.agentRow {
+    width: 100%;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+
+/* CARD */
+
+.agentCard {
+    width: 50%;
+    min-height: 210px;
+
+    box-sizing: border-box;
+
+    padding: 22px;
+
+    background: #ffffff;
+
+    border: 1px solid #e1e5ea;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+    transition: all 0.2s ease;
+}
+
+.agentCard:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* TITLE */
+
+.agentTitleArea {
+    gap: 12px;
+}
+
+.agentIcon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 10px;
+
+    background: #eaf2ff;
+
+    color: #0a6ed1;
+}
+
+.agentName {
+    font-size: 18px;
+    font-weight: 700;
+    color: #172b4d;
+}
+
+
+/* STATUS */
+
+.agentStatus {
+    background: #e9f7ef;
+    padding: 5px 9px;
+    border-radius: 7px;
+}
+
+.agentStatus .sapMObjStatusText {
+    color: #16803c !important;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* DESCRIPTION */
+
+.agentDescription {
+    margin-top: 18px;
+
+    color: #4b5b73;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* TOOLS */
+
+.agentTools {
+    margin-top: 15px;
+
+    color: #344054;
+
+    font-size: 13px;
+}

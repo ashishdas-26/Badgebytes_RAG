@@ -1,0 +1,398 @@
+<mvc:View
+    controllerName="eaip.controller.Agents"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        showHeader="false"
+        class="agentsPage">
+
+        <content>
+
+            <VBox class="agentsContainer">
+
+                <!-- HEADER -->
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Start"
+                    class="agentsHeader">
+
+                    <VBox>
+
+                        <Title
+                            text="Agents"
+                            level="H1"
+                            class="agentsTitle"/>
+
+                        <Text
+                            text="Intelligent agents that specialize in different enterprise tasks."
+                            class="agentsSubtitle"/>
+
+                    </VBox>
+
+
+                    <Button
+                        text="Create Agent"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        press=".onCreateAgent"
+                        class="createAgentButton"/>
+
+                </HBox>
+
+
+                <!-- TABS -->
+
+                <HBox class="agentsTabs">
+
+                    <Button
+                        text="All Agents"
+                        type="Transparent"
+                        class="agentTab activeAgentTab"/>
+
+                    <Button
+                        text="My Agents"
+                        type="Transparent"
+                        class="agentTab"/>
+
+                </HBox>
+
+
+                <!-- ROW 1 -->
+
+                <HBox class="agentRow">
+
+                    <!-- GENERAL ASSISTANT -->
+
+                    <VBox class="agentCard">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Start">
+
+                            <HBox
+                                alignItems="Center"
+                                class="agentTitleArea">
+
+                                <HBox
+                                    class="agentIcon"
+                                    justifyContent="Center"
+                                    alignItems="Center">
+
+                                    <core:Icon
+                                        src="sap-icon://discussion-2"
+                                        size="1.3rem"/>
+
+                                </HBox>
+
+                                <Title
+                                    text="General Assistant"
+                                    level="H3"
+                                    class="agentName"/>
+
+                            </HBox>
+
+                            <ObjectStatus
+                                text="Active"
+                                state="Success"
+                                class="agentStatus"/>
+
+                        </HBox>
+
+
+                        <Text
+                            text="Answers general queries using enterprise knowledge"
+                            wrapping="true"
+                            class="agentDescription"/>
+
+
+                        <Text
+                            text="• Tools: Search, Summarizer"
+                            class="agentTools"/>
+
+                    </VBox>
+
+
+                    <!-- DATA ANALYST -->
+
+                    <VBox class="agentCard">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Start">
+
+                            <HBox
+                                alignItems="Center"
+                                class="agentTitleArea">
+
+                                <HBox
+                                    class="agentIcon"
+                                    justifyContent="Center"
+                                    alignItems="Center">
+
+                                    <core:Icon
+                                        src="sap-icon://business-objects-experience"
+                                        size="1.3rem"/>
+
+                                </HBox>
+
+                                <Title
+                                    text="Data Analyst"
+                                    level="H3"
+                                    class="agentName"/>
+
+                            </HBox>
+
+                            <ObjectStatus
+                                text="Active"
+                                state="Success"
+                                class="agentStatus"/>
+
+                        </HBox>
+
+
+                        <Text
+                            text="Analyzes data and generates insights &amp; reports"
+                            wrapping="true"
+                            class="agentDescription"/>
+
+
+                        <Text
+                            text="• Tools: SQL, Python, Charts"
+                            class="agentTools"/>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- ROW 2 -->
+
+                <HBox class="agentRow">
+
+                    <!-- IT SUPPORT -->
+
+                    <VBox class="agentCard">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Start">
+
+                            <HBox
+                                alignItems="Center"
+                                class="agentTitleArea">
+
+                                <HBox
+                                    class="agentIcon"
+                                    justifyContent="Center"
+                                    alignItems="Center">
+
+                                    <core:Icon
+                                        src="sap-icon://headset"
+                                        size="1.3rem"/>
+
+                                </HBox>
+
+                                <Title
+                                    text="IT Support Agent"
+                                    level="H3"
+                                    class="agentName"/>
+
+                            </HBox>
+
+                            <ObjectStatus
+                                text="Active"
+                                state="Success"
+                                class="agentStatus"/>
+
+                        </HBox>
+
+
+                        <Text
+                            text="Resolves IT issues using KB, tickets and Q&amp;A"
+                            wrapping="true"
+                            class="agentDescription"/>
+
+
+                        <Text
+                            text="• Tools: ITSM, Search, Remote Check"
+                            class="agentTools"/>
+
+                    </VBox>
+
+
+                    <!-- DOCUMENT ANALYST -->
+
+                    <VBox class="agentCard">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Start">
+
+                            <HBox
+                                alignItems="Center"
+                                class="agentTitleArea">
+
+                                <HBox
+                                    class="agentIcon"
+                                    justifyContent="Center"
+                                    alignItems="Center">
+
+                                    <core:Icon
+                                        src="sap-icon://document-text"
+                                        size="1.3rem"/>
+
+                                </HBox>
+
+                                <Title
+                                    text="Document Analyst"
+                                    level="H3"
+                                    class="agentName"/>
+
+                            </HBox>
+
+                            <ObjectStatus
+                                text="Active"
+                                state="Success"
+                                class="agentStatus"/>
+
+                        </HBox>
+
+
+                        <Text
+                            text="Extracts and analyzes information from documents"
+                            wrapping="true"
+                            class="agentDescription"/>
+
+
+                        <Text
+                            text="• Tools: PDF Parser, OCR"
+                            class="agentTools"/>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- ROW 3 -->
+
+                <HBox class="agentRow">
+
+                    <!-- COMPLIANCE -->
+
+                    <VBox class="agentCard">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Start">
+
+                            <HBox
+                                alignItems="Center"
+                                class="agentTitleArea">
+
+                                <HBox
+                                    class="agentIcon"
+                                    justifyContent="Center"
+                                    alignItems="Center">
+
+                                    <core:Icon
+                                        src="sap-icon://shield"
+                                        size="1.3rem"/>
+
+                                </HBox>
+
+                                <Title
+                                    text="Compliance Agent"
+                                    level="H3"
+                                    class="agentName"/>
+
+                            </HBox>
+
+                            <ObjectStatus
+                                text="Active"
+                                state="Success"
+                                class="agentStatus"/>
+
+                        </HBox>
+
+
+                        <Text
+                            text="Answers policy and compliance-related queries"
+                            wrapping="true"
+                            class="agentDescription"/>
+
+
+                        <Text
+                            text="• Tools: Policy Search, Rules Engine"
+                            class="agentTools"/>
+
+                    </VBox>
+
+
+                    <!-- REPORT GENERATOR -->
+
+                    <VBox class="agentCard">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Start">
+
+                            <HBox
+                                alignItems="Center"
+                                class="agentTitleArea">
+
+                                <HBox
+                                    alignItems="Center"
+                                    class="agentTitleArea">
+
+                                    <HBox
+                                        class="agentIcon"
+                                        justifyContent="Center"
+                                        alignItems="Center">
+
+                                        <core:Icon
+                                            src="sap-icon://bar-chart"
+                                            size="1.3rem"/>
+
+                                    </HBox>
+
+                                    <Title
+                                        text="Report Generator"
+                                        level="H3"
+                                        class="agentName"/>
+
+                                </HBox>
+
+                            </HBox>
+
+                            <ObjectStatus
+                                text="Active"
+                                state="Success"
+                                class="agentStatus"/>
+
+                        </HBox>
+
+
+                        <Text
+                            text="Generates business and operational reports"
+                            wrapping="true"
+                            class="agentDescription"/>
+
+
+                        <Text
+                            text="• Tools: SQL, Templates, Charts"
+                            class="agentTools"/>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
