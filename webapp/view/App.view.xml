@@ -1,7 +1,22 @@
-<mvc:View controllerName="eaip.controller.App"
+<mvc:View
+    controllerName="demoproject1.controller.App"
     displayBlock="true"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <App id="app">
-    </App>
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <HBox class="appMainRootLayout" width="100%" height="100%">
+
+        <!-- PERSIETENT GLOBAL LEFT DARK SIDEBAR -->
+        <core:Fragment fragmentName="demoproject1.view.Sidebar" type="XML"/>
+
+        <!-- RIGHT DYNAMIC VIEWS CONTAINER (ROUTER) -->
+        <App id="app" class="appDynamicViewContainer">
+            <layoutData>
+                <FlexItemData growFactor="1" shrinkFactor="1" />
+            </layoutData>
+        </App>
+
+    </HBox>
+
 </mvc:View>

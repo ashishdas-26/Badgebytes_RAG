@@ -1,11 +1,13 @@
 <mvc:View
-    controllerName="eaip.controller.Agents"
+    controllerName="demoproject1.controller.Agents"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
-    xmlns:core="sap.ui.core">
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
 
     <Page
         showHeader="false"
+        enableScrolling="true"
         class="agentsPage">
 
         <content>
@@ -13,59 +15,64 @@
             <VBox class="agentsContainer">
 
                 <!-- HEADER -->
-
                 <HBox
                     justifyContent="SpaceBetween"
                     alignItems="Start"
                     class="agentsHeader">
 
                     <VBox>
-
-                        <Title
-                            text="Agents"
-                            level="H1"
-                            class="agentsTitle"/>
+                        <HBox alignItems="Center" class="agentsTitleRow">
+                            <Button
+                                icon="sap-icon://nav-back"
+                                type="Transparent"
+                                press=".onNavBack"
+                                tooltip="Back to Chat"
+                                class="agentsBackBtn" />
+                            <Title
+                                text="Agents"
+                                level="H1"
+                                class="agentsTitle"/>
+                        </HBox>
 
                         <Text
                             text="Intelligent agents that specialize in different enterprise tasks."
                             class="agentsSubtitle"/>
-
                     </VBox>
 
-
-                    <Button
-                        text="Create Agent"
-                        icon="sap-icon://add"
-                        type="Emphasized"
-                        press=".onCreateAgent"
-                        class="createAgentButton"/>
+                    <HBox alignItems="Center" class="agentsHeaderRightActions">
+                        <Button
+                            text="Create Agent"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onCreateAgent"
+                            class="createAgentButton"/>
+                    </HBox>
 
                 </HBox>
 
 
                 <!-- TABS -->
-
                 <HBox class="agentsTabs">
 
                     <Button
                         text="All Agents"
                         type="Transparent"
+                        press=".onTabSelect"
                         class="agentTab activeAgentTab"/>
 
                     <Button
                         text="My Agents"
                         type="Transparent"
+                        press=".onTabSelect"
                         class="agentTab"/>
 
                 </HBox>
 
 
                 <!-- ROW 1 -->
-
                 <HBox class="agentRow">
 
                     <!-- GENERAL ASSISTANT -->
-
                     <VBox class="agentCard">
 
                         <HBox
@@ -101,12 +108,10 @@
 
                         </HBox>
 
-
                         <Text
                             text="Answers general queries using enterprise knowledge"
                             wrapping="true"
                             class="agentDescription"/>
-
 
                         <Text
                             text="• Tools: Search, Summarizer"
@@ -116,7 +121,6 @@
 
 
                     <!-- DATA ANALYST -->
-
                     <VBox class="agentCard">
 
                         <HBox
@@ -152,12 +156,10 @@
 
                         </HBox>
 
-
                         <Text
                             text="Analyzes data and generates insights &amp; reports"
                             wrapping="true"
                             class="agentDescription"/>
-
 
                         <Text
                             text="• Tools: SQL, Python, Charts"
@@ -169,11 +171,9 @@
 
 
                 <!-- ROW 2 -->
-
                 <HBox class="agentRow">
 
                     <!-- IT SUPPORT -->
-
                     <VBox class="agentCard">
 
                         <HBox
@@ -209,12 +209,10 @@
 
                         </HBox>
 
-
                         <Text
                             text="Resolves IT issues using KB, tickets and Q&amp;A"
                             wrapping="true"
                             class="agentDescription"/>
-
 
                         <Text
                             text="• Tools: ITSM, Search, Remote Check"
@@ -224,7 +222,6 @@
 
 
                     <!-- DOCUMENT ANALYST -->
-
                     <VBox class="agentCard">
 
                         <HBox
@@ -260,12 +257,10 @@
 
                         </HBox>
 
-
                         <Text
                             text="Extracts and analyzes information from documents"
                             wrapping="true"
                             class="agentDescription"/>
-
 
                         <Text
                             text="• Tools: PDF Parser, OCR"
@@ -277,11 +272,9 @@
 
 
                 <!-- ROW 3 -->
-
                 <HBox class="agentRow">
 
-                    <!-- COMPLIANCE -->
-
+                    <!-- COMPLIANCE AGENT -->
                     <VBox class="agentCard">
 
                         <HBox
@@ -317,12 +310,10 @@
 
                         </HBox>
 
-
                         <Text
                             text="Answers policy and compliance-related queries"
                             wrapping="true"
                             class="agentDescription"/>
-
 
                         <Text
                             text="• Tools: Policy Search, Rules Engine"
@@ -332,7 +323,6 @@
 
 
                     <!-- REPORT GENERATOR -->
-
                     <VBox class="agentCard">
 
                         <HBox
@@ -344,26 +334,20 @@
                                 class="agentTitleArea">
 
                                 <HBox
-                                    alignItems="Center"
-                                    class="agentTitleArea">
+                                    class="agentIcon"
+                                    justifyContent="Center"
+                                    alignItems="Center">
 
-                                    <HBox
-                                        class="agentIcon"
-                                        justifyContent="Center"
-                                        alignItems="Center">
-
-                                        <core:Icon
-                                            src="sap-icon://bar-chart"
-                                            size="1.3rem"/>
-
-                                    </HBox>
-
-                                    <Title
-                                        text="Report Generator"
-                                        level="H3"
-                                        class="agentName"/>
+                                    <core:Icon
+                                        src="sap-icon://bar-chart"
+                                        size="1.3rem"/>
 
                                 </HBox>
+
+                                <Title
+                                    text="Report Generator"
+                                    level="H3"
+                                    class="agentName"/>
 
                             </HBox>
 
@@ -374,12 +358,10 @@
 
                         </HBox>
 
-
                         <Text
                             text="Generates business and operational reports"
                             wrapping="true"
                             class="agentDescription"/>
-
 
                         <Text
                             text="• Tools: SQL, Templates, Charts"

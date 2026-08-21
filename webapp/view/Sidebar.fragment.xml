@@ -4,46 +4,27 @@
 
     <VBox class="eaipSidebar">
 
-        <!-- LOGO -->
-
-        <VBox class="eaipLogoSection">
-
-           <HBox
-    alignItems="Center"
-    class="eaipLogoRow">
-
-    <Image
-        src="images/eaip-logo.png"
-        width="32px"
-        height="32px"
-        class="eaipLogoImage"/>
-
-    <Text
-        text="{sidebar>/app/name}"
-        class="eaipLogoText"/>
-
-</HBox>
-            <Text
-                text="{sidebar>/app/subtitle}"
-                class="eaipSubtitle"/>
-
-        </VBox>
+        <!-- LOGO HEADER SECTION -->
+        <HBox alignItems="Center" class="eaipLogoRow">
+            <VBox class="eaipLogoBadge" justifyContent="Center" alignItems="Center">
+                <core:Icon src="sap-icon://chain-link" class="eaipLogoIcon"/>
+            </VBox>
+            <Text text="{/app/name}" class="eaipLogoText"/>
+        </HBox>
 
 
-        <!-- NEW CHAT -->
-
+        <!-- NEW CHAT BUTTON -->
         <Button
-            text="{sidebar>/newChat/text}"
-            icon="sap-icon://add"
+            text="{/newChat/text}"
             type="Emphasized"
             width="100%"
+            press="onNewChatPress"
             class="eaipNewChatButton"/>
 
 
-        <!-- NAVIGATION -->
-
+        <!-- NAVIGATION LIST -->
         <List
-            items="{sidebar>/navigation}"
+            items="{/navigation}"
             showSeparators="None"
             class="eaipNavigationList">
 
@@ -51,18 +32,9 @@
                 type="Active"
                 press="onNavigationPress">
 
-                <HBox
-                    alignItems="Center"
-                    class="eaipNavigationItem">
-
-                    <core:Icon
-                        src="{sidebar>icon}"
-                        class="eaipNavigationIcon"/>
-
-                    <Text
-                        text="{sidebar>title}"
-                        class="eaipNavigationText"/>
-
+                <HBox alignItems="Center" class="eaipNavigationItem {activeClass}">
+                    <core:Icon src="{icon}" class="eaipNavigationIcon"/>
+                    <Text text="{title}" class="eaipNavigationText"/>
                 </HBox>
 
             </CustomListItem>
@@ -70,51 +42,27 @@
         </List>
 
 
-        <!-- BOTTOM -->
-
+        <!-- BOTTOM SECTION -->
         <VBox class="eaipBottomSection">
 
-            <HBox
-                alignItems="Center"
-                class="eaipNavigationItem">
-
-                <core:Icon
-                    src="sap-icon://action-settings"
-                    class="eaipNavigationIcon"/>
-
-                <Text
-                    text="{sidebar>/settings/title}"
-                    class="eaipNavigationText"/>
-
+            <HBox alignItems="Center" class="eaipNavigationItem">
+                <core:Icon src="sap-icon://action-settings" class="eaipNavigationIcon"/>
+                <Text text="Settings" class="eaipNavigationText"/>
             </HBox>
 
+            <HBox alignItems="Center" class="eaipUserCardBox">
+                <Avatar
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150"
+                    initials="{/user/initials}"
+                    displaySize="XS"
+                    class="eaipUserAvatar"/>
 
-            <HBox
-                alignItems="Center"
-                class="eaipUserSection">
-
-                <Image
-                    src="{sidebar>/user/image}"
-                    width="32px"
-                    height="32px"
-                    class="eaipUserImage"/>
-
-                <VBox>
-
-                    <Text
-                        text="{sidebar>/user/name}"
-                        class="eaipUserName"/>
-
-                    <Text
-                        text="{sidebar>/user/role}"
-                        class="eaipUserRole"/>
-
+                <VBox class="eaipUserTextBox">
+                    <Text text="{/user/name}" class="eaipUserNameText"/>
+                    <Text text="{/user/role}" class="eaipUserRoleText"/>
                 </VBox>
 
-                <core:Icon
-                    src="sap-icon://navigation-right-arrow"
-                    class="eaipUserArrow"/>
-
+                <core:Icon src="sap-icon://navigation-right-arrow" class="eaipUserCardArrow"/>
             </HBox>
 
         </VBox>

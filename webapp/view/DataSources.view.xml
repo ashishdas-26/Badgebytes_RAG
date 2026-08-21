@@ -1,0 +1,217 @@
+<mvc:View
+    controllerName="demoproject1.controller.DataSources"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        id="dataSourcesPage"
+        showHeader="false"
+        enableScrolling="true"
+        class="dataSourcesPageContainer">
+
+        <content>
+
+            <VBox class="dataSourcesModalCard">
+
+                <!-- TOP HEADER BAR -->
+                <HBox class="dsHeaderRow" justifyContent="SpaceBetween" alignItems="Start">
+                    
+                    <VBox class="dsHeaderTitleBox">
+                        <HBox alignItems="Center" class="dsTitleWithBack">
+                            <Button
+                                icon="sap-icon://nav-back"
+                                type="Transparent"
+                                press="onNavBack"
+                                tooltip="Back to Chat"
+                                class="dsHeaderBackBtn" />
+                            <Text text="Data Sources" class="dsPageTitle" />
+                        </HBox>
+                        <Text text="Connect, manage and monitor all enterprise data sources." class="dsPageSubtitle" />
+                    </VBox>
+
+                    <HBox alignItems="Center" class="dsHeaderRightActions">
+                        <Button
+                            text="Add Data Source"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press="onAddDataSource"
+                            class="dsAddDataSourceBtn" />
+
+                        <Button
+                            icon="sap-icon://decline"
+                            type="Transparent"
+                            press="onNavBack"
+                            tooltip="Close"
+                            class="dsCloseModalBtn" />
+                    </HBox>
+
+                </HBox>
+
+
+                <!-- METRICS SUMMARY CARDS (4 COLUMNS) -->
+                <HBox class="dsMetricsContainer" justifyContent="SpaceBetween">
+
+                    <!-- Card 1: Total Sources -->
+                    <HBox class="dsMetricCard" alignItems="Center">
+                        <VBox class="dsMetricIconBox iconBoxBlue" justifyContent="Center" alignItems="Center">
+                            <core:Icon src="sap-icon://database" class="dsMetricIcon iconBlue" />
+                        </VBox>
+                        <VBox class="dsMetricTextBox">
+                            <Text text="Total Sources" class="dsMetricLabel" />
+                            <Text text="{/dataSourceMetrics/total}" class="dsMetricValue" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Card 2: Connected -->
+                    <HBox class="dsMetricCard" alignItems="Center">
+                        <VBox class="dsMetricIconBox iconBoxGreen" justifyContent="Center" alignItems="Center">
+                            <core:Icon src="sap-icon://accept" class="dsMetricIcon iconGreen" />
+                        </VBox>
+                        <VBox class="dsMetricTextBox">
+                            <Text text="Connected" class="dsMetricLabel" />
+                            <Text text="{/dataSourceMetrics/connected}" class="dsMetricValue" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Card 3: Syncing -->
+                    <HBox class="dsMetricCard" alignItems="Center">
+                        <VBox class="dsMetricIconBox iconBoxBlue" justifyContent="Center" alignItems="Center">
+                            <core:Icon src="sap-icon://sync" class="dsMetricIcon iconBlue" />
+                        </VBox>
+                        <VBox class="dsMetricTextBox">
+                            <Text text="Syncing" class="dsMetricLabel" />
+                            <Text text="{/dataSourceMetrics/syncing}" class="dsMetricValue" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Card 4: Errors -->
+                    <HBox class="dsMetricCard" alignItems="Center">
+                        <VBox class="dsMetricIconBox iconBoxRed" justifyContent="Center" alignItems="Center">
+                            <core:Icon src="sap-icon://alert" class="dsMetricIcon iconRed" />
+                        </VBox>
+                        <VBox class="dsMetricTextBox">
+                            <Text text="Errors" class="dsMetricLabel" />
+                            <Text text="{/dataSourceMetrics/errors}" class="dsMetricValue" />
+                        </VBox>
+                    </HBox>
+
+                </HBox>
+
+
+                <!-- FILTER TABS & SEARCH CONTROLS TOOLBAR -->
+                <HBox class="dsFilterToolbar" justifyContent="SpaceBetween" alignItems="Center">
+
+                    <!-- Left Categories Tabs -->
+                    <HBox class="dsCategoryTabs" alignItems="Center">
+                        <Button text="All Sources" type="Transparent" press="onCategorySelect" class="dsTabBtn dsTabActive" />
+                        <Button text="Documents" type="Transparent" press="onCategorySelect" class="dsTabBtn" />
+                        <Button text="Databases" type="Transparent" press="onCategorySelect" class="dsTabBtn" />
+                        <Button text="Applications" type="Transparent" press="onCategorySelect" class="dsTabBtn" />
+                        <Button text="Web" type="Transparent" press="onCategorySelect" class="dsTabBtn" />
+                        <Button text="APIs" type="Transparent" press="onCategorySelect" class="dsTabBtn" />
+                    </HBox>
+
+                    <!-- Right Controls (Search + Status Filter) -->
+                    <HBox class="dsRightControls" alignItems="Center">
+
+                        <SearchField
+                            width="230px"
+                            placeholder="Search data sources..."
+                            liveChange="onSearchSources"
+                            class="dsSearchInput" />
+
+                        <Select
+                            selectedKey="All"
+                            change="onStatusFilterChange"
+                            class="dsStatusSelect">
+                            <core:Item key="All" text="All Status" />
+                            <core:Item key="Connected" text="Connected" />
+                            <core:Item key="Syncing" text="Syncing" />
+                            <core:Item key="Error" text="Error" />
+                        </Select>
+
+                    </HBox>
+
+                </HBox>
+
+
+                <!-- DATA SOURCES TABLE -->
+                <Table
+                    id="dataSourcesTable"
+                    items="{/dataSourcesTable}"
+                    showSeparators="Inner"
+                    class="dsSourcesTable">
+
+                    <columns>
+                        <Column width="34%">
+                            <Text text="Name" class="dsTableHeaderCell" />
+                        </Column>
+                        <Column width="15%">
+                            <Text text="Type" class="dsTableHeaderCell" />
+                        </Column>
+                        <Column width="15%">
+                            <Text text="Status" class="dsTableHeaderCell" />
+                        </Column>
+                        <Column width="16%">
+                            <Text text="Last Sync" class="dsTableHeaderCell" />
+                        </Column>
+                        <Column width="12%">
+                            <Text text="Records" class="dsTableHeaderCell" />
+                        </Column>
+                        <Column width="8%" hAlign="End">
+                            <Text text="Actions" class="dsTableHeaderCell" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem class="dsTableRowItem">
+                            <cells>
+
+                                <!-- Column 1: Name (Icon + Title + Subtitle) -->
+                                <HBox alignItems="Center" class="dsNameCell">
+                                    <VBox class="dsCellIconWrapper {iconClass}" justifyContent="Center" alignItems="Center">
+                                        <core:Icon src="{icon}" class="dsCellIcon" />
+                                    </VBox>
+                                    <VBox class="dsCellTextWrapper">
+                                        <Text text="{name}" class="dsRowNameText" />
+                                        <Text text="{subtitle}" class="dsRowSubtitleText" />
+                                    </VBox>
+                                </HBox>
+
+                                <!-- Column 2: Type -->
+                                <Text text="{type}" class="dsRowTypeText" />
+
+                                <!-- Column 3: Status -->
+                                <ObjectStatus
+                                    text="{status}"
+                                    state="{= ${status} === 'Connected' ? 'Success' : (${status} === 'Error' ? 'Error' : 'None') }"
+                                    class="statusBadge {statusClass}" />
+
+                                <!-- Column 4: Last Sync -->
+                                <Text text="{lastSync}" class="dsRowSyncText" />
+
+                                <!-- Column 5: Records -->
+                                <Text text="{records}" class="dsRowRecordsText" />
+
+                                <!-- Column 6: Actions -->
+                                <Button
+                                    icon="sap-icon://overflow"
+                                    type="Transparent"
+                                    press="onRowActionPress"
+                                    class="dsRowActionBtn" />
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

@@ -1,0 +1,387 @@
+{
+  "app": {
+    "name": "EAIP"
+  },
+  "newChat": {
+    "text": "New Chat"
+  },
+  "navigation": [
+    {
+      "title": "Home",
+      "icon": "sap-icon://home",
+      "route": "Chat",
+      "activeClass": ""
+    },
+    {
+      "title": "Chat",
+      "icon": "sap-icon://discussion",
+      "route": "Chat",
+      "activeClass": "eaipNavItemActive"
+    },
+    {
+      "title": "Agents",
+      "icon": "sap-icon://group",
+      "route": "Agents",
+      "activeClass": ""
+    },
+    {
+      "title": "Data Sources",
+      "icon": "sap-icon://database",
+      "route": "DataSources",
+      "activeClass": ""
+    },
+    {
+      "title": "Knowledge Base",
+      "icon": "sap-icon://document-text",
+      "route": "KnowledgeBase",
+      "activeClass": ""
+    },
+    {
+      "title": "Reports",
+      "icon": "sap-icon://bar-chart",
+      "route": "Reports",
+      "activeClass": ""
+    },
+    {
+      "title": "Insights",
+      "icon": "sap-icon://lightbulb",
+      "route": "Insights",
+      "activeClass": ""
+    },
+    {
+      "title": "Workflows",
+      "icon": "sap-icon://share-2",
+      "route": "Workflows",
+      "activeClass": ""
+    },
+    {
+      "title": "Tools",
+      "icon": "sap-icon://wrench",
+      "route": "Tools",
+      "activeClass": ""
+    },
+    {
+      "title": "Administration",
+      "icon": "sap-icon://action-settings",
+      "route": "Administration",
+      "activeClass": ""
+    }
+  ],
+  "settings": {
+    "title": "Settings",
+    "route": "settings"
+  },
+  "user": {
+    "name": "Sarah Johnson",
+    "role": "IT Support Analyst",
+    "initials": "SJ"
+  },
+
+  "recentConversations": [
+    {
+      "id": "c1",
+      "title": "Why are customer complaints about Product X increasing this month, and what should we do?",
+      "displayTitle": "Why are customer complai...",
+      "time": "Today, 10:24 AM",
+      "selected": true
+    },
+    {
+      "id": "c2",
+      "title": "VPN password reset process",
+      "displayTitle": "VPN password reset process",
+      "time": "Today, 09:15 AM",
+      "selected": false
+    },
+    {
+      "id": "c3",
+      "title": "How to onboard a new employee",
+      "displayTitle": "How to onboard a new employee",
+      "time": "Yesterday, 04:21 PM",
+      "selected": false
+    },
+    {
+      "id": "c4",
+      "title": "Quarterly revenue analysis",
+      "displayTitle": "Quarterly revenue analysis",
+      "time": "May 12, 2025",
+      "selected": false
+    },
+    {
+      "id": "c5",
+      "title": "Printer not connecting to network",
+      "displayTitle": "Printer not connecting to network",
+      "time": "May 12, 2025",
+      "selected": false
+    }
+  ],
+
+  "chat": {
+    "question": "Why are customer complaints about Product X increasing this month, and what should we do?",
+    "time": "10:24 AM",
+    "assistant": {
+      "name": "General Assistant",
+      "title": "Analysis complete",
+      "description": "Here is what I found based on information from multiple sources.",
+      "executiveSummary": "Customer complaints for Product X increased by 23% this month compared to last month. The primary reasons are:",
+      "reasons": [
+        {
+          "text": "Frequent login failures after the latest update (32% of complaints)"
+        },
+        {
+          "text": "Slow performance during peak usage (27% of complaints)"
+        },
+        {
+          "text": "Payment gateway errors (18% of complaints)"
+        }
+      ],
+      "actions": [
+        {
+          "number": "1.",
+          "text": "Rollback the authentication module update for affected users"
+        },
+        {
+          "number": "2.",
+          "text": "Optimize database performance during peak hours"
+        },
+        {
+          "number": "3.",
+          "text": "Coordinate with payment provider to resolve gateway timeouts"
+        }
+      ]
+    }
+  },
+
+  "evidence": [
+    {
+      "id": "e1",
+      "icon": "sap-icon://table-chart",
+      "title": "Support Ticket Analysis",
+      "action": "View details"
+    },
+    {
+      "id": "e2",
+      "icon": "sap-icon://shield",
+      "title": "Product X Known Issues",
+      "action": "View details"
+    },
+    {
+      "id": "e3",
+      "icon": "sap-icon://line-chart",
+      "title": "System Performance Report",
+      "action": "View details"
+    },
+    {
+      "id": "e4",
+      "icon": "sap-icon://comment",
+      "title": "Customer Feedback Summary",
+      "action": "View details"
+    }
+  ],
+
+  "sources": [
+    {
+      "number": "1.",
+      "title": "Support Ticket Report - May 2025",
+      "platform": "JIRA",
+      "updated": "Updated 2 hrs ago",
+      "status": "Relevant",
+      "statusClass": "statusRelevant"
+    },
+    {
+      "number": "2.",
+      "title": "Product X Known Issues",
+      "platform": "Confluence",
+      "updated": "Updated 5 hrs ago",
+      "status": "Relevant",
+      "statusClass": "statusRelevant"
+    },
+    {
+      "number": "3.",
+      "title": "System Performance Report",
+      "platform": "Data Warehouse",
+      "updated": "Updated 6 hrs ago",
+      "status": "Relevant",
+      "statusClass": "statusRelevant"
+    },
+    {
+      "number": "4.",
+      "title": "Customer Feedback - May 2025",
+      "platform": "Portal",
+      "updated": "Updated 1 day ago",
+      "status": "Relevant",
+      "statusClass": "statusRelevant"
+    },
+    {
+      "number": "5.",
+      "title": "Release Notes - Product X v2.4.1",
+      "platform": "Confluence",
+      "updated": "Updated 5 days ago",
+      "status": "Partially",
+      "statusClass": "statusPartially"
+    },
+    {
+      "number": "6.",
+      "title": "Payment Gateway Status",
+      "platform": "ServiceNow",
+      "updated": "Updated 1 day ago",
+      "status": "Partially",
+      "statusClass": "statusPartially"
+    },
+    {
+      "number": "7.",
+      "title": "IT Operations Dashboard",
+      "platform": "PowerBI",
+      "updated": "Updated 2 hrs ago",
+      "status": "Partially",
+      "statusClass": "statusPartially"
+    },
+    {
+      "number": "8.",
+      "title": "Product X User Guide",
+      "platform": "Document Library",
+      "updated": "Updated 10 days ago",
+      "status": "Less Relevant",
+      "statusClass": "statusLessRelevant"
+    }
+  ],
+
+  "dataSourceMetrics": {
+    "total": 24,
+    "connected": 20,
+    "syncing": 2,
+    "errors": 2
+  },
+
+  "dataSourcesTable": [
+    {
+      "id": "ds1",
+      "name": "Company Wiki (Confluence)",
+      "subtitle": "https://wiki.company.com",
+      "type": "Wiki",
+      "category": "Documents",
+      "status": "Connected",
+      "statusClass": "statusConnectedBadge",
+      "lastSync": "2 hrs ago",
+      "records": "8,432",
+      "icon": "sap-icon://doc-attachment",
+      "iconClass": "iconBlue"
+    },
+    {
+      "id": "ds2",
+      "name": "Help Site",
+      "subtitle": "https://help.company.com",
+      "type": "Web",
+      "category": "Web",
+      "status": "Connected",
+      "statusClass": "statusConnectedBadge",
+      "lastSync": "1 hr ago",
+      "records": "12,154",
+      "icon": "sap-icon://globe",
+      "iconClass": "iconGreen"
+    },
+    {
+      "id": "ds3",
+      "name": "Employee Portal",
+      "subtitle": "https://portal.company.com",
+      "type": "Portal",
+      "category": "Applications",
+      "status": "Connected",
+      "statusClass": "statusConnectedBadge",
+      "lastSync": "30 mins ago",
+      "records": "5,201",
+      "icon": "sap-icon://building",
+      "iconClass": "iconBlue"
+    },
+    {
+      "id": "ds4",
+      "name": "Support Knowledge Base",
+      "subtitle": "ServiceNow KB",
+      "type": "Knowledge Base",
+      "category": "Documents",
+      "status": "Connected",
+      "statusClass": "statusConnectedBadge",
+      "lastSync": "45 mins ago",
+      "records": "15,672",
+      "icon": "sap-icon://customer-briefing",
+      "iconClass": "iconOrange"
+    },
+    {
+      "id": "ds5",
+      "name": "Support Tickets DB",
+      "subtitle": "PostgreSQL",
+      "type": "Database",
+      "category": "Databases",
+      "status": "Connected",
+      "statusClass": "statusConnectedBadge",
+      "lastSync": "15 mins ago",
+      "records": "25,290",
+      "icon": "sap-icon://database",
+      "iconClass": "iconBlue"
+    },
+    {
+      "id": "ds6",
+      "name": "Business Reports",
+      "subtitle": "Data Warehouse",
+      "type": "Database",
+      "category": "Databases",
+      "status": "Connected",
+      "statusClass": "statusConnectedBadge",
+      "lastSync": "1 hr ago",
+      "records": "3,120",
+      "icon": "sap-icon://bar-chart",
+      "iconClass": "iconBlue"
+    },
+    {
+      "id": "ds7",
+      "name": "Product Documents",
+      "subtitle": "SharePoint",
+      "type": "Documents",
+      "category": "Documents",
+      "status": "Connected",
+      "statusClass": "statusConnectedBadge",
+      "lastSync": "2 hrs ago",
+      "records": "9,876",
+      "icon": "sap-icon://document",
+      "iconClass": "iconGreen"
+    },
+    {
+      "id": "ds8",
+      "name": "CRM System",
+      "subtitle": "Salesforce",
+      "type": "Application",
+      "category": "Applications",
+      "status": "Connected",
+      "statusClass": "statusConnectedBadge",
+      "lastSync": "30 mins ago",
+      "records": "18,432",
+      "icon": "sap-icon://cloud",
+      "iconClass": "iconBlue"
+    },
+    {
+      "id": "ds9",
+      "name": "Monitoring System API",
+      "subtitle": "Prometheus",
+      "type": "API",
+      "category": "APIs",
+      "status": "Connected",
+      "statusClass": "statusConnectedBadge",
+      "lastSync": "5 mins ago",
+      "records": "N/A",
+      "icon": "sap-icon://chain-link",
+      "iconClass": "iconBlue"
+    },
+    {
+      "id": "ds10",
+      "name": "Email System",
+      "subtitle": "Exchange Online",
+      "type": "Application",
+      "category": "Applications",
+      "status": "Error",
+      "statusClass": "statusErrorBadge",
+      "lastSync": "2 hrs ago",
+      "records": "—",
+      "icon": "sap-icon://email",
+      "iconClass": "iconYellow"
+    }
+  ]
+}

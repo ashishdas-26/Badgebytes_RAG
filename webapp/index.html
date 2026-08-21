@@ -9,13 +9,31 @@
         html, body, body > div, #container, #container-uiarea {
             height: 100%;
         }
+        /* Universal override for sap.m.Input focus border box inside inputFieldBox */
+        html body .inputFieldBox .sapMInputBaseContentWrapper,
+        html body .inputFieldBox .sapMInputBaseContentWrapperFocus,
+        html body .inputFieldBox .sapMInputBaseInner,
+        html body .inputFieldBox input,
+        html.sapUiTheme-sap_horizon .inputFieldBox .sapMInputBaseContentWrapperFocus,
+        .sapUiTheme-sap_horizon .inputFieldBox .sapMInputBaseContentWrapperFocus,
+        .sapUiTheme-sap_horizon .sapMInputBaseContentWrapperFocus,
+        .sapMInputBaseContentWrapperFocus,
+        .sapMInputBaseContentWrapper {
+            border: none !important;
+            border-color: transparent !important;
+            outline: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border-radius: 28px !important;
+        }
     </style>
     <script
         id="sap-ui-bootstrap"
         src="resources/sap-ui-core.js"
         data-sap-ui-theme="sap_horizon"
         data-sap-ui-resource-roots='{
-            "eaip": "./"
+            "demoproject1": "./"
         }'
         data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
         data-sap-ui-compat-version="edge"
@@ -26,9 +44,9 @@
 <body class="sapUiBody sapUiSizeCompact" id="content">
     <div
         data-sap-ui-component
-        data-name="eaip"
+        data-name="demoproject1"
         data-id="container"
-        data-settings='{"id" : "eaip"}'
+        data-settings='{"id" : "demoproject1"}'
         data-handle-validation="true"
     ></div>
 </body>

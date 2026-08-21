@@ -1,0 +1,370 @@
+<mvc:View
+    controllerName="demoproject1.controller.Chat"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        id="page"
+        showHeader="false"
+        enableScrolling="false"
+        class="mainPage">
+
+        <content>
+
+            <!-- ================================================= -->
+            <!-- TOP HEADER SHELL BAR -->
+            <!-- ================================================= -->
+            <HBox class="topHeader" alignItems="Center" justifyContent="SpaceBetween">
+
+                <Text
+                    text="Enterprise Agentic Intelligence Platform"
+                    class="brandTitle" />
+
+                <ToolbarSpacer />
+
+                <!-- Header Actions -->
+                <HBox alignItems="Center" class="headerRightActions">
+                    
+                    <SearchField
+                        width="260px"
+                        placeholder="Search (Ctrl + K)"
+                        class="headerSearchField" />
+
+
+
+                    <Button
+                        icon="sap-icon://bell"
+                        type="Transparent"
+                        class="notificationButton" />
+
+                    <HBox alignItems="Center" class="userProfileContainer">
+                        <Avatar
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150"
+                            initials="{/user/initials}"
+                            displaySize="XS"
+                            class="userAvatar" />
+
+                        <VBox class="userInfoBox">
+                            <Text text="{/user/name}" class="userNameText" />
+                            <Text text="{/user/role}" class="userRoleText" />
+                        </VBox>
+                    </HBox>
+
+                    <Button
+                        icon="sap-icon://overflow"
+                        type="Transparent"
+                        class="headerOverflowBtn" />
+                </HBox>
+
+            </HBox>
+
+
+            <!-- ================================================= -->
+            <!-- MAIN THREE-COLUMN DASHBOARD LAYOUT -->
+            <!-- ================================================= -->
+            <HBox class="mainDashboardLayout" width="100%">
+
+
+                <!-- ================================================= -->
+                <!-- COLUMN 1: LEFT SIDEBAR (CHAT / CONVERSATIONS) -->
+                <!-- ================================================= -->
+                <VBox class="leftSidebar">
+
+                    <Text text="Chat" class="chatPageHeaderTitle" />
+
+                    <VBox class="recentConversationsCard">
+
+                        <Text text="Recent Conversations" class="recentConversationsLabel" />
+
+                        <List
+                            items="{/recentConversations}"
+                            showSeparators="None"
+                            class="conversationList">
+
+                            <CustomListItem
+                                class="{= ${selected} ? 'conversationListItem activeItem' : 'conversationListItem' }"
+                                press="onSelectConversation"
+                                type="Active">
+
+                                <VBox class="conversationItemContent">
+                                    <Text
+                                        text="{displayTitle}"
+                                        wrapping="false"
+                                        class="conversationItemTitle" />
+
+                                    <Text
+                                        text="{time}"
+                                        class="conversationItemTime" />
+                                </VBox>
+
+                            </CustomListItem>
+
+                        </List>
+
+                        <ToolbarSpacer />
+
+                        <Button
+                            text="View all conversations"
+                            type="Transparent"
+                            press="onViewAllConversations"
+                            class="viewAllConversationsBtn" />
+
+                    </VBox>
+
+                </VBox>
+
+
+                <!-- ================================================= -->
+                <!-- COLUMN 2: CENTER CHAT AREA -->
+                <!-- ================================================= -->
+                <VBox class="centerChatArea">
+
+
+                    <!-- ASSISTANT SELECTOR HEADER -->
+                    <HBox class="assistantSelectorBar" alignItems="Center">
+                        <Button
+                            icon="sap-icon://collaborate"
+                            iconFirst="true"
+                            text="General Assistant"
+                            type="Transparent"
+                            class="assistantDropdownBtn" />
+                    </HBox>
+
+
+                    <!-- SCROLLABLE CHAT MESSAGES CONTAINER -->
+                    <VBox class="chatStreamScrollContainer">
+
+
+                        <!-- USER QUESTION ROW (RIGHT ALIGNED) -->
+                        <HBox justifyContent="End" class="userMessageRow">
+
+                            <VBox class="userBubbleCard">
+                                <Text
+                                    text="{/chat/question}"
+                                    wrapping="true"
+                                    class="userMessageText" />
+
+                                <Text
+                                    text="{/chat/time}"
+                                    class="userMessageTime" />
+                            </VBox>
+
+                        </HBox>
+
+
+                        <!-- ASSISTANT AI RESPONSE ROW -->
+                        <HBox class="assistantMessageRow" alignItems="Start">
+
+                            <!-- AI Circular Icon Avatar -->
+                            <VBox class="aiAvatarWrapper" justifyContent="Center" alignItems="Center">
+                                <Text text="K" class="aiAvatarText" />
+                            </VBox>
+
+                            <!-- AI Response White Card -->
+                            <VBox class="aiResponseCard">
+
+                                <!-- Response Title & Description -->
+                                <Text
+                                    text="{/chat/assistant/title}"
+                                    class="aiResponseMainTitle" />
+
+                                <Text
+                                    text="{/chat/assistant/description}"
+                                    class="aiResponseDescription" />
+
+
+                                <!-- Executive Summary Section -->
+                                <Text
+                                    text="Executive Summary"
+                                    class="aiSectionHeader" />
+
+                                <Text
+                                    text="{/chat/assistant/executiveSummary}"
+                                    wrapping="true"
+                                    class="executiveSummaryText" />
+
+
+                                <!-- Bullet Reasons List -->
+                                <List
+                                    items="{/chat/assistant/reasons}"
+                                    showSeparators="None"
+                                    class="reasonsBulletList">
+
+                                    <CustomListItem class="reasonBulletItem">
+                                        <HBox alignItems="Start" class="bulletRow">
+                                            <Text text="•" class="bulletDot" />
+                                            <Text
+                                                text="{text}"
+                                                wrapping="true"
+                                                class="bulletText" />
+                                        </HBox>
+                                    </CustomListItem>
+
+                                </List>
+
+
+                                <!-- Recommended Actions Section -->
+                                <Text
+                                    text="Recommended Actions"
+                                    class="aiSectionHeader actionsSectionHeader" />
+
+                                <List
+                                    items="{/chat/assistant/actions}"
+                                    showSeparators="None"
+                                    class="actionsNumberedList">
+
+                                    <CustomListItem class="actionListItem">
+                                        <HBox alignItems="Start" class="actionRow">
+                                            <Text text="{number}" class="actionNumberLabel" />
+                                            <Text
+                                                text="{text}"
+                                                wrapping="true"
+                                                class="actionTextLabel" />
+                                        </HBox>
+                                    </CustomListItem>
+
+                                </List>
+
+                            </VBox>
+
+                        </HBox>
+
+
+                        <!-- KEY SUPPORTING EVIDENCE CARDS -->
+                        <VBox class="evidenceSectionContainer">
+
+                            <HBox alignItems="Center" class="evidenceSectionHeader">
+                                <Text text="Key Supporting Evidence" class="evidenceSectionTitle" />
+                                <core:Icon src="sap-icon://navigation-right-arrow" class="evidenceTitleChevron" />
+                            </HBox>
+
+                            <!-- 4 Evidence Cards Row -->
+                            <FlexBox
+                                items="{/evidence}"
+                                wrap="NoWrap"
+                                justifyContent="SpaceBetween"
+                                class="evidenceFlexRow">
+
+                                <VBox class="evidenceCard">
+
+                                    <HBox alignItems="Center" class="evidenceCardHeader">
+                                        <core:Icon src="{icon}" class="evidenceCardIcon" />
+                                        <Text
+                                            text="{title}"
+                                            wrapping="true"
+                                            class="evidenceCardTitleText" />
+                                    </HBox>
+
+                                    <Button
+                                        text="{action}"
+                                        type="Transparent"
+                                        press="onEvidencePress"
+                                        class="evidenceActionBtn" />
+
+                                </VBox>
+
+                            </FlexBox>
+
+                        </VBox>
+
+                    </VBox>
+
+
+                    <!-- FIXED CHAT INPUT BAR AT BOTTOM -->
+                    <VBox class="bottomInputContainer" alignItems="Center">
+
+                        <HBox class="inputFieldBox" alignItems="Center">
+                            <Input
+                                id="chatInput"
+                                width="100%"
+                                placeholder="Ask anything about your enterprise data..."
+                                submit="onSendMessage"
+                                class="mainChatInputField">
+                                <layoutData>
+                                    <FlexItemData growFactor="1" shrinkFactor="1" />
+                                </layoutData>
+                            </Input>
+
+                            <Button
+                                icon="sap-icon://navigation-right-arrow"
+                                type="Emphasized"
+                                press="onSendMessage"
+                                class="chatSendBtn" />
+                        </HBox>
+
+                        <Text
+                            text="EAIP can make mistakes. Verify important information."
+                            class="inputDisclaimerText" />
+
+                    </VBox>
+
+                </VBox>
+
+
+                <!-- ================================================= -->
+                <!-- COLUMN 3: RIGHT SOURCES PANEL -->
+                <!-- ================================================= -->
+                <VBox class="rightSourcesPanel">
+
+                    <HBox alignItems="Center" class="sourcesPanelHeader">
+                        <Text text="Sources" class="sourcesTitleText" />
+                        <Text text="(8)" class="sourcesCountBadge" />
+                    </HBox>
+
+
+                    <!-- SOURCES LIST -->
+                    <List
+                        items="{/sources}"
+                        showSeparators="None"
+                        class="sourcesList">
+
+                        <CustomListItem
+                            class="sourceListItem"
+                            type="Active"
+                            press="onSourcePress">
+
+                            <HBox alignItems="Start" class="sourceListItemRow">
+
+                                <Text text="{number}" class="sourceIndexNumber" />
+
+                                <VBox class="sourceItemTextContent">
+                                    <Text
+                                        text="{title}"
+                                        wrapping="true"
+                                        maxLines="2"
+                                        class="sourceItemTitle" />
+
+                                    <Text
+                                        text="{platform} | {updated}"
+                                        class="sourceItemMetaText" />
+                                </VBox>
+
+                                <Text
+                                    text="{status}"
+                                    class="statusBadge {statusClass}" />
+
+                            </HBox>
+
+                        </CustomListItem>
+
+                    </List>
+
+                    <ToolbarSpacer />
+
+                    <Button
+                        text="View all sources"
+                        type="Transparent"
+                        press="onViewAllSources"
+                        class="viewAllSourcesBtn" />
+
+                </VBox>
+
+            </HBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

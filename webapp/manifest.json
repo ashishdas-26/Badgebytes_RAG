@@ -1,7 +1,7 @@
 {
   "_version": "1.86.0",
   "sap.app": {
-    "id": "eaip",
+    "id": "demoproject1",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
@@ -13,7 +13,7 @@
     "sourceTemplate": {
       "id": "@sap/generator-fiori:basic",
       "version": "1.31.0",
-      "toolsId": "f60c8370-01b2-43bc-b6a1-52f6805bb678"
+      "toolsId": "7d987956-547c-4add-9228-e56e3e8cc970"
     }
   },
   "sap.ui": {
@@ -49,7 +49,7 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "eaip.i18n.i18n"
+          "bundleName": "demoproject1.i18n.i18n"
         }
       }
     },
@@ -61,42 +61,60 @@
       ]
     },
     "routing": {
-    "config": {
+      "config": {
         "routerClass": "sap.m.routing.Router",
         "controlAggregation": "pages",
         "controlId": "app",
         "transition": "slide",
         "type": "View",
         "viewType": "XML",
-        "path": "eaip.view",
+        "path": "demoproject1.view",
         "async": true,
-        "viewPath": "eaip.view"
-    },
-
-    "routes": [
+        "viewPath": "demoproject1.view"
+      },
+      "routes": [
         {
-            "name": "RouteDashboard",
-            "pattern": "",
-            "target": "TargetDashboard"
+          "name": "Chat",
+          "pattern": ":?query:",
+          "target": [
+            "TargetChat"
+          ]
+        },
+        {
+          "name": "DataSources",
+          "pattern": "datasources",
+          "target": [
+            "TargetDataSources"
+          ]
+        },
+        {
+          "name": "Agents",
+          "pattern": "agents",
+          "target": [
+            "TargetAgents"
+          ]
         }
-    ],
-
-    "targets": {
-        "TargetDashboard": {
-            "id": "Dashboard",
-            "name": "Dashboard"
+      ],
+      "targets": {
+        "TargetChat": {
+          "id": "Chat",
+          "name": "Chat"
+        },
+        "TargetDataSources": {
+          "id": "DataSources",
+          "name": "DataSources"
+        },
+        "TargetAgents": {
+          "id": "Agents",
+          "name": "Agents"
         }
-    }
-},
+      }
+    },
     "rootView": {
-      "viewName": "eaip.view.App",
+      "viewName": "demoproject1.view.App",
       "type": "XML",
       "id": "App",
       "async": true
     }
-  },
-  "sap.cloud": {
-    "public": true,
-    "service": "eaip"
   }
 }

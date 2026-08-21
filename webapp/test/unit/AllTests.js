@@ -1,5 +1,5 @@
 sap.ui.define([
-	"eaip/test/unit/controller/Dashboard.controller"
+	"demoproject1/test/unit/controller/View1.controller"
 ], function () {
 	"use strict";
 });

@@ -7,7 +7,7 @@ sap.ui.define([
 
 	Opa5.extendConfig({
 		arrangements: new Startup(),
-		viewNamespace: "eaip.view.",
+		viewNamespace: "demoproject1.view.",
 		autoWait: true
 	});
 });
