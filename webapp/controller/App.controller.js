@@ -48,7 +48,7 @@ sap.ui.define([
             const sTitle = oContext.getProperty("title");
             const oRouter = this.getOwnerComponent().getRouter();
 
-            if (sRoute && (sRoute === "Chat" || sRoute === "Agents" || sRoute === "DataSources")) {
+            if (sRoute && (sRoute === "Chat" || sRoute === "Agents" || sRoute === "DataSources" || sRoute === "Insights" || sRoute === "Workflows")) {
                 oRouter.navTo(sRoute);
             } else {
                 MessageToast.show(sTitle + " page selected.");

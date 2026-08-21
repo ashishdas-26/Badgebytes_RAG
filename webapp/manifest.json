@@ -93,6 +93,20 @@
           "target": [
             "TargetAgents"
           ]
+        },
+        {
+          "name": "Insights",
+          "pattern": "insights",
+          "target": [
+            "TargetInsights"
+          ]
+        },
+        {
+          "name": "Workflows",
+          "pattern": "workflows",
+          "target": [
+            "TargetWorkflows"
+          ]
         }
       ],
       "targets": {
@@ -107,6 +121,14 @@
         "TargetAgents": {
           "id": "Agents",
           "name": "Agents"
+        },
+        "TargetInsights": {
+          "id": "Insights",
+          "name": "Insights"
+        },
+        "TargetWorkflows": {
+          "id": "Workflows",
+          "name": "Workflows"
         }
       }
     },

@@ -1,0 +1,168 @@
+<mvc:View
+    controllerName="demoproject1.controller.Insights"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    displayBlock="true">
+
+    <Page
+        id="insightsPage"
+        showHeader="false"
+        class="eaipContentPage">
+
+        <content>
+            <VBox class="insightsContainer">
+
+                <!-- TOP HEADER -->
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="insightsHeader">
+                    <VBox>
+                        <Title text="Insights" level="H1" class="insightsTitle"/>
+                        <Text text="Overview of usage, performance and system health." class="insightsSubtitle"/>
+                    </VBox>
+
+                    <HBox alignItems="Center" class="insightsFilters">
+                        <Select id="periodSelect" selectedKey="30" change="onPeriodChange" class="insightsSelect">
+                            <items>
+                                <core:Item key="7" text="Last 7 Days"/>
+                                <core:Item key="30" text="Last 30 Days"/>
+                                <core:Item key="90" text="Last 90 Days"/>
+                            </items>
+                        </Select>
+
+                        <Select id="agentSelect" selectedKey="all" change="onAgentChange" class="insightsSelect">
+                            <items>
+                                <core:Item key="all" text="All Agents"/>
+                                <core:Item key="general" text="General Assistant"/>
+                                <core:Item key="data" text="Data Analyst"/>
+                                <core:Item key="it" text="IT Support Agent"/>
+                            </items>
+                        </Select>
+
+                        <Button icon="sap-icon://decline" type="Transparent" press="onClose" class="insightsCloseBtn"/>
+                    </HBox>
+                </HBox>
+
+                <!-- KPI CARDS ROW -->
+                <HBox justifyContent="SpaceBetween" class="kpiRow">
+
+                    <!-- CARD 1: Total Queries -->
+                    <VBox class="kpiCard">
+                        <HBox alignItems="Center" class="kpiCardTop">
+                            <core:Icon src="sap-icon://discussion" class="kpiIcon iconBlue"/>
+                            <Text text="Total Queries" class="kpiLabel"/>
+                        </HBox>
+                        <HBox alignItems="Baseline" justifyContent="SpaceBetween" class="kpiCardBottom">
+                            <Title text="{/kpis/queries}" level="H2" class="kpiValue"/>
+                            <ObjectStatus text="↑ 18.6%" state="Success" class="kpiBadgeSuccess"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- CARD 2: Successful Responses -->
+                    <VBox class="kpiCard">
+                        <HBox alignItems="Center" class="kpiCardTop">
+                            <core:Icon src="sap-icon://status-positive" class="kpiIcon iconGreen"/>
+                            <Text text="Successful Responses" class="kpiLabel"/>
+                        </HBox>
+                        <HBox alignItems="Baseline" justifyContent="SpaceBetween" class="kpiCardBottom">
+                            <Title text="{/kpis/successful}" level="H2" class="kpiValue"/>
+                            <ObjectStatus text="↑ 9.0%" state="Success" class="kpiBadgeSuccess"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- CARD 3: Avg Response Time -->
+                    <VBox class="kpiCard">
+                        <HBox alignItems="Center" class="kpiCardTop">
+                            <core:Icon src="sap-icon://history" class="kpiIcon iconOrange"/>
+                            <Text text="Avg. Response Time" class="kpiLabel"/>
+                        </HBox>
+                        <HBox alignItems="Baseline" justifyContent="SpaceBetween" class="kpiCardBottom">
+                            <Title text="{/kpis/responseTime}" level="H2" class="kpiValue"/>
+                            <ObjectStatus text="↓ 8.3%" state="Success" class="kpiBadgeSuccess"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- CARD 4: Sources Retrieved -->
+                    <VBox class="kpiCard">
+                        <HBox alignItems="Center" class="kpiCardTop">
+                            <core:Icon src="sap-icon://database" class="kpiIcon iconPurple"/>
+                            <Text text="Sources Retrieved" class="kpiLabel"/>
+                        </HBox>
+                        <HBox alignItems="Baseline" justifyContent="SpaceBetween" class="kpiCardBottom">
+                            <Title text="{/kpis/sources}" level="H2" class="kpiValue"/>
+                            <ObjectStatus text="↑ 21.4%" state="Success" class="kpiBadgeSuccess"/>
+                        </HBox>
+                    </VBox>
+
+                </HBox>
+
+                <!-- MIDDLE CHARTS ROW -->
+                <HBox justifyContent="SpaceBetween" class="chartRow">
+
+                    <!-- QUERIES OVER TIME -->
+                    <VBox class="dashboardCard chartCard">
+                        <Title text="Queries Over Time" level="H3" class="cardTitle"/>
+                        <core:HTML content="{/queriesChartHtml}"/>
+                    </VBox>
+
+                    <!-- TOP QUERY CATEGORIES -->
+                    <VBox class="dashboardCard categoryCard">
+                        <Title text="Top Query Categories" level="H3" class="cardTitle"/>
+                        <HBox alignItems="Center" justifyContent="SpaceBetween" class="donutContainer">
+                            <core:HTML content="{/donutChartHtml}"/>
+                            <VBox class="categoryLegend">
+                                <HBox alignItems="Center" class="legendItem"><html:div class="dot dotBlue"></html:div><Text text="IT Support (25%)" class="legendText"/></HBox>
+                                <HBox alignItems="Center" class="legendItem"><html:div class="dot dotLightBlue"></html:div><Text text="Product Info (25%)" class="legendText"/></HBox>
+                                <HBox alignItems="Center" class="legendItem"><html:div class="dot dotGreen"></html:div><Text text="HR (10%)" class="legendText"/></HBox>
+                                <HBox alignItems="Center" class="legendItem"><html:div class="dot dotYellow"></html:div><Text text="Finance (12%)" class="legendText"/></HBox>
+                                <HBox alignItems="Center" class="legendItem"><html:div class="dot dotPurple"></html:div><Text text="Others (13%)" class="legendText"/></HBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                </HBox>
+
+                <!-- BOTTOM ROW -->
+                <HBox justifyContent="SpaceBetween" class="bottomRow">
+
+                    <!-- TOP DATA SOURCES -->
+                    <VBox class="dashboardCard bottomCard">
+                        <Title text="Top Data Sources" level="H3" class="cardTitle"/>
+                        <List items="{/dataSources}" showSeparators="None" class="sourcesProgressList">
+                            <CustomListItem class="sourceProgressItem">
+                                <VBox width="100%">
+                                    <HBox justifyContent="SpaceBetween" class="sourceItemHeader">
+                                        <Text text="{name}" class="sourceItemName"/>
+                                        <Text text="{count}" class="sourceItemCount"/>
+                                    </HBox>
+                                    <ProgressIndicator percentValue="{percent}" showValue="false" class="sourceProgressBar"/>
+                                </VBox>
+                            </CustomListItem>
+                        </List>
+                    </VBox>
+
+                    <!-- AGENT PERFORMANCE -->
+                    <VBox class="dashboardCard bottomCard">
+                        <Title text="Agent Performance" level="H3" class="cardTitle"/>
+                        <Table items="{/agentPerformance}" class="agentPerformanceTable">
+                            <columns>
+                                <Column><Text text="Agent" class="tableHeadText"/></Column>
+                                <Column hAlign="Center"><Text text="Success Rate" class="tableHeadText"/></Column>
+                                <Column hAlign="Right"><Text text="Avg. Time" class="tableHeadText"/></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem class="agentTableRow">
+                                    <Text text="{agent}" class="agentTableName"/>
+                                    <ObjectStatus text="{successRate}" state="Success" class="kpiBadgeSuccess"/>
+                                    <Text text="{avgTime}" class="agentTableTime"/>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

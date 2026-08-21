@@ -1,0 +1,149 @@
+<mvc:View
+    controllerName="demoproject1.controller.Workflows"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        id="queryDetailsPage"
+        showHeader="false"
+        class="eaipContentPage">
+
+        <content>
+            <VBox class="workflowsContainer">
+
+                <!-- TOP HEADER & CLOSE BUTTON -->
+                <HBox justifyContent="SpaceBetween" alignItems="Start" class="workflowsHeader">
+                    <VBox>
+                        <Title text="Query Details" level="H1" class="workflowsTitle"/>
+                        <Text text="View full trace of how the answer was generated." class="workflowsSubtitle"/>
+                    </VBox>
+
+                    <Button icon="sap-icon://decline" type="Transparent" press="onClose" class="workflowsCloseBtn"/>
+                </HBox>
+
+                <!-- USER QUESTION BUBBLE (RIGHT ALIGNED) -->
+                <HBox justifyContent="End" class="questionRow">
+                    <VBox class="userQuestionBubble">
+                        <Text text="{/query}" class="userQuestionText"/>
+                        <Text text="{/time}" class="userQuestionTime"/>
+                    </VBox>
+                </HBox>
+
+                <!-- ICON TAB BAR -->
+                <IconTabBar id="queryTabs" selectedKey="trace" select="onTabSelect" class="workflowsTabs">
+                    <items>
+                        <IconTabFilter key="answer" text="Answer"/>
+                        <IconTabFilter key="sources" text="Sources (8)"/>
+                        <IconTabFilter key="trace" text="Trace"/>
+                        <IconTabFilter key="agents" text="Agent Steps"/>
+                        <IconTabFilter key="metadata" text="Metadata"/>
+                    </items>
+                </IconTabBar>
+
+                <!-- TRACE & AGENT FLOW CONTAINER CARD -->
+                <HBox justifyContent="SpaceBetween" class="traceFlowCard">
+
+                    <!-- LEFT: EXECUTION TRACE -->
+                    <VBox class="executionTracePanel">
+                        <Title text="Execution Trace" level="H2" class="sectionTitle"/>
+
+                        <List items="{/trace}" showSeparators="None" class="traceList">
+                            <CustomListItem class="traceListItem">
+                                <HBox alignItems="Start" class="traceItemRow">
+                                    <!-- NUMBER BADGE WITH VERTICAL LINE -->
+                                    <VBox class="stepNumberCol" alignItems="Center">
+                                        <Text text="{step}" class="stepNumberText"/>
+                                        <VBox class="stepLine"/>
+                                    </VBox>
+
+                                    <!-- STEP CONTENT -->
+                                    <VBox class="stepContentCol" width="100%">
+                                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                            <Text text="{title}" class="stepTitleText"/>
+                                            <Text text="{duration}" class="stepDurationText"/>
+                                        </HBox>
+                                        <Text text="{description}" class="stepDescText"/>
+                                    </VBox>
+                                </HBox>
+                            </CustomListItem>
+                        </List>
+
+                        <!-- TOTAL TIME BOX -->
+                        <HBox justifyContent="SpaceBetween" alignItems="Center" class="totalTimeBox">
+                            <Text text="Total Time:" class="totalTimeLabel"/>
+                            <Text text="{/totalTime}" class="totalTimeVal"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- RIGHT: AGENT STEPS FLOW DIAGRAM -->
+                    <VBox class="agentFlowPanel" alignItems="Center">
+                        <Title text="Agent Steps" level="H2" class="sectionTitle centerTitle"/>
+
+                        <!-- FLOW DIAGRAM WRAPPER -->
+                        <VBox alignItems="Center" class="flowDiagramBox">
+
+                            <!-- ORCHESTRATOR NODE -->
+                            <VBox alignItems="Center" class="agentNode orchestratorNode">
+                                <core:Icon src="sap-icon://machine" class="nodeIcon"/>
+                                <Text text="General Assistant" class="nodeTitle"/>
+                                <Text text="(Orchestrator)" class="nodeSub"/>
+                            </VBox>
+
+                            <!-- RETRIEVE GREEN BADGE -->
+                            <VBox alignItems="Center" class="retrieveBadgeBox">
+                                <VBox class="flowLineVertical"/>
+                                <Text text="Retrieve" class="retrieveBadgeText"/>
+                                <VBox class="flowLineVertical"/>
+                            </VBox>
+
+                            <!-- CHILD AGENTS ROW -->
+                            <HBox justifyContent="SpaceBetween" class="childAgentsRow">
+                                <VBox alignItems="Center" class="agentNode childNode">
+                                    <core:Icon src="sap-icon://business-objects-experience" class="nodeIcon"/>
+                                    <Text text="Data Analyst" class="nodeTitle"/>
+                                    <Text text="(Analytics)" class="nodeSub"/>
+                                </VBox>
+
+                                <VBox alignItems="Center" class="agentNode childNode">
+                                    <core:Icon src="sap-icon://technical-object" class="nodeIcon"/>
+                                    <Text text="IT Support Agent" class="nodeTitle"/>
+                                    <Text text="(KB and Tickets)" class="nodeSub"/>
+                                </VBox>
+
+                                <VBox alignItems="Center" class="agentNode childNode">
+                                    <core:Icon src="sap-icon://document-text" class="nodeIcon"/>
+                                    <Text text="Report Agent" class="nodeTitle"/>
+                                    <Text text="(Reports)" class="nodeSub"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- SYNTHESIZER NODE -->
+                            <VBox alignItems="Center" class="synthesizerBox">
+                                <VBox class="flowLineVertical"/>
+                                <VBox alignItems="Center" class="agentNode synthesizerNode">
+                                    <core:Icon src="sap-icon://combine" class="nodeIcon"/>
+                                    <Text text="Synthesizer Agent" class="nodeTitle"/>
+                                    <Text text="(Combine and Reason)" class="nodeSub"/>
+                                </VBox>
+                            </VBox>
+
+                            <!-- FINAL ANSWER NODE -->
+                            <VBox alignItems="Center" class="finalAnswerBox">
+                                <VBox class="flowLineVertical"/>
+                                <VBox alignItems="Center" class="agentNode finalAnswerNode">
+                                    <core:Icon src="sap-icon://accept" class="nodeIcon finalIcon"/>
+                                    <Text text="Final Answer" class="nodeTitle finalTitle"/>
+                                </VBox>
+                            </VBox>
+
+                        </VBox>
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
