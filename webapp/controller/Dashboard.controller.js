@@ -2,11 +2,8 @@ sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
     "sap/ui/core/mvc/XMLView"
-], function (
-    Controller,
-    JSONModel,
-    XMLView
-) {
+], function (Controller,JSONModel,XMLView) 
+{
     "use strict";
 
     return Controller.extend("eaip.controller.Dashboard", {

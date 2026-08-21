@@ -288,8 +288,9 @@
 }
 
 .eaipSidebarContainer {
-    padding: 10px;
+    padding: 0 !important;
     box-sizing: border-box;
+    width: auto;            
 }
 
 .eaipContentContainer {
@@ -454,4 +455,78 @@
     color: #344054;
 
     font-size: 13px;
+}
+html, body {
+    height: 100%;
+}
+
+#content {
+    height: 100%;
+}
+
+.eaipMasterPage .sapMPageContent {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.eaipMainLayout {
+    height: 100%;
+}
+
+.eaipContentContainer {
+    height: 100%;
+}
+.agentsPage {
+    height: 100% !important;
+    background: #f8f9fb;
+}
+.eaipMasterPage,
+.eaipMasterPage .sapMPageContent {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.contentNavContainer,
+#contentNavContainer {
+    height: 100%;
+}
+.eaipSidebar {
+    width: 100%; 
+    max-width: 250px; 
+    height: 100vh;
+
+    box-sizing: border-box;
+    background: #071d35;
+    border-radius: 5px;
+    padding: 18px 10px 8px 10px;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+/* Kill any fixed master-column width UI5 is applying */
+.sapMSplitContainerMaster,
+.sapMSplitContainerMasterCol {
+    width: 250px !important;
+    max-width: 250px !important;
+    flex: 0 0 250px !important;
+}
+
+.eaipSidebarContainer {
+    width: 250px !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+}
+
+.eaipSidebar {
+    width: 100% !important;
+    box-sizing: border-box;
+}
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.eaipMainLayout {
+    display: flex;
+    gap: 0 !important;
 }
