@@ -61,7 +61,7 @@
       ]
     },
     "routing": {
-      "config": {
+    "config": {
         "routerClass": "sap.m.routing.Router",
         "controlAggregation": "pages",
         "controlId": "app",
@@ -71,34 +71,23 @@
         "path": "eaip.view",
         "async": true,
         "viewPath": "eaip.view"
-      },
-      "routes": [
-        {
-          "name": "RouteDashboard",
-          "pattern": "",
-          "target": [
-            "TargetDashboard"
-          ]
-        },
-        {
-          "name": "agents",
-          "pattern": "agents",
-          "target": [
-            "Targetagents"
-          ]
-        }
-      ],
-      "targets": {
-        "TargetDashboard": {
-          "id": "Dashboard",
-          "name": "Dashboard"
-        },
-        "Targetagents": {
-          "id": "Agents",
-          "name": "Agents"
-        }
-      }
     },
+
+    "routes": [
+        {
+            "name": "RouteDashboard",
+            "pattern": "",
+            "target": "TargetDashboard"
+        }
+    ],
+
+    "targets": {
+        "TargetDashboard": {
+            "id": "Dashboard",
+            "name": "Dashboard"
+        }
+    }
+},
     "rootView": {
       "viewName": "eaip.view.App",
       "type": "XML",
